@@ -154,7 +154,9 @@ final class CursorTests: XCTestCase {
     func testMenuBarUsesTheMonthWithoutAResetTime() {
         let s = snapshot(pct: 37)
         XCTAssertEqual(f.sourceSessionPct(s), 37)
-        XCTAssertEqual(pressure(s, now: now), 37)
+        // A month only counts for the menu bar once critical, like a week
+        XCTAssertEqual(pressure(s, now: now), 0)
+        XCTAssertEqual(pressure(snapshot(pct: 92), now: now), 92)
         XCTAssertFalse(f.sourceTitle(s, style: "full", lang: "en", theme: nil).contains("h"))
     }
 

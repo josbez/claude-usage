@@ -39,7 +39,7 @@ public struct Paths {
             .appendingPathComponent(isDev ? "ClaudeUsage-Dev.log" : "ClaudeUsage.log")
     }
 
-    /// Login item written by install.sh. The dev build has none.
+    /// Login item written by install.sh, or by the app on macOS 11–12 (taak 33). The dev build has none.
     public static let launchAgentLabel = "com.jos.claude-usage"
     public var launchAgent: URL? {
         isDev ? nil : home.appendingPathComponent("Library/LaunchAgents/\(Self.launchAgentLabel).plist")

@@ -20,14 +20,14 @@ macOS menu bar app: how much of your AI plan is left: Claude, Claude Code, ChatG
 ## Install
 
 - [Download ClaudeUsage.dmg](https://github.com/josbez/claude-usage/releases/latest/download/ClaudeUsage.dmg), open it
-- Drag **Usage Meter** to **Applications**
-- In Terminal: `bash "/Volumes/Usage Meter/install.sh"` (starts at login, gets past Gatekeeper: the app isn't notarized)
+- Drag **Usage Meter** to **Applications** and open it (signed and notarized by Apple; it starts at login by itself)
 - Keychain asks for *Claude Safe Storage* (and *Claude Code-credentials* with Claude Code): choose **Always Allow**
 
 ## Update
 
 - Orange dot on the gear → settings → **Update**
 - Unsigned updates are refused
+- Installed with `install.sh` before 3.5? Nothing to do: it keeps starting at login
 
 ## Privacy
 

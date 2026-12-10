@@ -44,6 +44,7 @@ extension AppDelegate {
                     alert.runModal()
                     return
                 }
+                self.removeLoginItem()
                 if let plist = self.paths.launchAgent, fm.fileExists(atPath: plist.path) {
                     try? fm.removeItem(at: plist)
                 }

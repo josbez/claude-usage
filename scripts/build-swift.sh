@@ -72,6 +72,22 @@ cat > "$APP/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
-codesign --force --sign - "$APP" || fail "codesign failed"
-codesign --verify "$APP" || fail "code signature invalid"
+# Developer ID + hardened runtime (taak 33). The β gets the same runtime, so a
+# hardened-runtime problem shows up there and not only after a release; it skips the
+# timestamp (needs Apple's server and is only required for notarization).
+# SIGN_IDENTITY=- forces an ad-hoc signature (e.g. on a Mac without the certificate; dev only).
+IDENTITY="${SIGN_IDENTITY:-Developer ID Application}"
+if [ "$IDENTITY" != "-" ] && ! security find-identity -v -p codesigning | grep -q "$IDENTITY"; then
+    [ "$MODE" = release ] && fail "no '$IDENTITY' certificate in the keychain — a release must be notarizable"
+    echo "⚠ no '$IDENTITY' certificate — ad-hoc signature (dev only)"
+    IDENTITY="-"
+fi
+if [ "$IDENTITY" = "-" ]; then
+    codesign --force --sign - "$APP" || fail "codesign failed"
+else
+    TIMESTAMP=--timestamp=none
+    [ "$MODE" = release ] && TIMESTAMP=--timestamp
+    codesign --force --options runtime $TIMESTAMP --sign "$IDENTITY" "$APP" || fail "codesign failed"
+fi
+codesign --verify --strict "$APP" || fail "code signature invalid"
 echo "✓ $APP ($(du -sh "$APP" | cut -f1), build $BUILD)"

@@ -101,6 +101,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         case .failed(let error): log("moving limits failed: \(error)")
         }
         setupNotifications()
+        arrangeLoginItem()
         migrateMenubarIcon()
         setupStatusItem()
         setupPopover()
